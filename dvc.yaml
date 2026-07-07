@@ -1,0 +1,29 @@
+stages:
+  split:
+    cmd: python -m src.data.preprocess
+    deps:
+      - src/data/preprocess.py
+      - src/data/load_data.py
+      - data/raw/creditcard.csv
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+
+  train:
+    cmd: python -m src.models.train
+    deps:
+      - src/models/train.py
+      - src/models/model_factory.py
+      - src/models/tune.py
+      - src/features/build_features.py
+      - src/features/imbalance.py
+      - data/processed/train.csv
+      - data/processed/test.csv
+    outs:
+      - models/best_model.joblib
+      - models/scaler.joblib
+      - models/decision_threshold.json
+      - models/leaderboard.csv
+    metrics:
+      - models/leaderboard.csv:
+          cache: false

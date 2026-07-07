@@ -1,0 +1,6 @@
+[core]
+    remote = storage
+['remote "storage"']
+    url = s3://your-bucket/fraud-detection-dvc-storage
+    # Swap for gdrive/azure/gcs as needed, e.g.:
+    # url = gdrive://<folder-id>
